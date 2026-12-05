@@ -158,3 +158,22 @@ function initCopyButtons() {
         });
     });
 }
+
+// Visit ping: tells the homelab a real person (a browser running JavaScript) opened a page or a resume link.
+// No cookies and nothing stored in the browser. Bots and link previews don't run this, so they aren't counted.
+(function () {
+    if (location.hostname !== 'klayadams.com') return;
+    const ping = (event) => {
+        let ref = '';
+        try {
+            const r = document.referrer ? new URL(document.referrer).hostname : '';
+            if (r && r !== location.hostname) ref = r;
+        } catch (e) { /* ignore unusual referrers */ }
+        const q = new URLSearchParams({ e: event, p: location.pathname, r: ref });
+        fetch('/hit?' + q.toString(), { keepalive: true, cache: 'no-store', credentials: 'omit' }).catch(() => {});
+    };
+    ping('view');
+    document.addEventListener('click', (ev) => {
+        if (ev.target.closest && ev.target.closest('a[href*="resume.pdf"]')) ping('resume');
+    });
+})();
