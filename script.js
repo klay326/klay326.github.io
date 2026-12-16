@@ -176,4 +176,21 @@ function initCopyButtons() {
     document.addEventListener('click', (ev) => {
         if (ev.target.closest && ev.target.closest('a[href*="resume.pdf"]')) ping('resume');
     });
+    loadVisitCounter();
 })();
+
+// Footer visitor counter: show the count from the homelab, zero-padded like an odometer.
+function loadVisitCounter() {
+    const line = document.querySelector('.visit-counter');
+    const out = line && line.querySelector('.visit-count');
+    if (!out) return;
+    fetch('/count.json', { credentials: 'omit' })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((d) => {
+            const n = Number(d.visitors);
+            if (!Number.isFinite(n) || n < 0) return;
+            out.textContent = String(Math.floor(n)).padStart(6, '0');
+            line.hidden = false;
+        })
+        .catch(() => { /* leave the line hidden */ });
+}

@@ -416,6 +416,25 @@ footer a:hover {
     text-shadow: 0 0 8px var(--accent-color);
 }
 
+/* Quiet visitor counter (filled in by script.js from /count.json; stays hidden if that fails) */
+footer .visit-counter {
+    margin: 0.9rem 0 0;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+footer .visit-count {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0 0.35rem;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    color: var(--accent-color);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.18em;
+}
+
 /* Responsive Design */
 
 /* Tablets and smaller desktops (1024px and below) */
